@@ -17,8 +17,8 @@ function whisper(str) {
 function capitalize(str) {
     let result = "";
 
-    for (i = 0; i < str.length; i++) {
-        if (i == 0) {
+    for (let i = 0; i < str.length; i++) {
+        if (i === 0) {
             result += yell(str[0]);
             continue;
         } else {
