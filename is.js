@@ -14,7 +14,7 @@ is.def = (val) => typeof val !== 'undefined';
 
 is.arr = (val) => Array.isArray(val);
 
-is.obj = (val) => typeof val === 'object' && !Array.isArray(val);
+is.obj = (val) => typeof val === 'object' && val !== null && !Array.isArray(val);
 
 is.fun = (val) => typeof val === 'function';
 
