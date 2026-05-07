@@ -1,6 +1,6 @@
 const is = {};
 
-is.num = (val) => typeof val === 'number' && !Number.isNaN(val);
+is.num = (val) => typeof val === 'number';
 
 is.nan = (val) => Number.isNaN(val);
 
