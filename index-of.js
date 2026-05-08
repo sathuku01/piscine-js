@@ -1,5 +1,5 @@
-function indexOf(arr , str) {
-    for (let i = 0; i < arr.length; i ++ ) {
+function indexOf(arr , str, start = 0) {
+    for (let i = start; i < arr.length; i ++ ) {
         if (arr[i] === str) {
             return i;
         }
@@ -23,6 +23,6 @@ const includes = (arr, str) => indexOf(arr, str) !== -1 ? true : false
 
 // const fruits = ['apple', 'orange', 'banana', 'apple'];
 
-// // console.log(include(fruits, 'peat'));  // 0 (returns first occurrence)
-// // console.log(lastIndexof(fruits, 'banana'));   // -1 (not found)
+// console.log(includes(fruits, 'peat'));  // 0 (returns first occurrence)
+// console.log(lastIndexOf(fruits, 'banana'));   // -1 (not found)
 // // // console.log(fruits.indexof('apple', -1)); 
