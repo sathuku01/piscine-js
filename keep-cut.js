@@ -75,11 +75,14 @@ function keepLast(str) {
 
 function keepFirstLast(str) {
     let result = keepFirst(str)
+    if (result === str) {
+        return result
+    }
     return result + keepLast(str)
 }
 
 
-// console.log(keepFirst('abcdef'));        
-// console.log(keepFirst("   hello"));   
+// console.log(keepFirst('af'));        
+// console.log(keepFirstLast("   hello"));   
 // console.log(keepFirst("  JavaScript")); 
 // console.log(keepFirst("")); 
