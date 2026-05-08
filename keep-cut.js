@@ -27,7 +27,7 @@ function cutLast(str) {
 
     let result = ""
     for (let i = start; i >= 0; i--) {
-        result += str[i]
+        result = str[i] + result
     }
 
     return result
@@ -79,7 +79,7 @@ function keepFirstLast(str) {
 }
 
 
-// console.log(keepFirstLast("heplo"));        // "llo"
-// console.log(keepFirstLast("   hello"));     // "llo"
-// console.log(keepFirstLast("  JavaScript")); // "vaScript"
-// console.log(keepFirstLast("")); 
+console.log(cutLast('abcdef'));        // "llo"
+console.log(cutLast("   hello"));     // "llo"
+console.log(cutLast("  JavaScript")); // "vaScript"
+console.log(cutLast("")); 
