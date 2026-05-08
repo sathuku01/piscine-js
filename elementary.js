@@ -39,18 +39,32 @@ function divide(a, b) {
 
 function modulo(a, b) {
     if (b === 0) {
-        return a;
+        return "Modulo by zero";
     }
-    a = Math.abs(a); 
+
     b = Math.abs(b);
 
-    if (a < b) {
-        return a;
+    function helper(x, y) {
+        if (x < y) {
+            return x;
+        }
+
+        return helper(x - y, y);
     }
 
-    return modulo(a - b, b);
+    let remainder = helper(Math.abs(a), b);
+
+    if (a < 0) {
+        remainder = -remainder;
+    }
+
+    return remainder;
 }
 
+console.log(modulo(13, 4));    // 1
+console.log(modulo(-13, 4));   // -1
+console.log(modulo(13, -4));   // 1
+console.log(modulo(-13, -4));  // -1
 // console.log(multiply(-5, 3));
 // console.log(divide(13, 3));
-// console.log(modulo(14, 3));
+console.log(modulo(-123, 22));
