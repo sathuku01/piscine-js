@@ -64,7 +64,8 @@ function keepLast(str) {
 
     const end = start - 2
     let result = ""
-    for (let i = start-1; i >= end; i--) {
+    for (let i = start-1; i >= end; i--) {     
+// console.log(keepFirstLast("   hello"));   
         if (str[i] !== undefined) {
             result = str[i] + result
         }
@@ -74,15 +75,16 @@ function keepLast(str) {
 
 
 function keepFirstLast(str) {
-    let result = keepFirst(str)
-    if (result === str) {
-        return result
+    if (str.length <= 4) {
+        return str;
     }
+
+    let result = keepFirst(str)
     return result + keepLast(str)
 }
 
 
-// console.log(keepFirst('af'));        
+// console.log(keepFirstLast('af'));        
 // console.log(keepFirstLast("   hello"));   
 // console.log(keepFirst("  JavaScript")); 
 // console.log(keepFirst("")); 
