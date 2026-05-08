@@ -79,7 +79,7 @@ function keepFirstLast(str) {
 }
 
 
-console.log(cutLast('abcdef'));        // "llo"
-console.log(cutLast("   hello"));     // "llo"
-console.log(cutLast("  JavaScript")); // "vaScript"
-console.log(cutLast("")); 
+// console.log(cutLast('abcdef'));        
+// console.log(cutLast("   hello"));   
+// console.log(cutLast("  JavaScript")); 
+// console.log(cutLast("")); 
