@@ -79,7 +79,7 @@ function keepFirstLast(str) {
 }
 
 
-console.log(keepFirst('abcdef'));        
-console.log(keepFirst("   hello"));   
-console.log(keepFirst("  JavaScript")); 
-console.log(keepFirst("")); 
+// console.log(keepFirst('abcdef'));        
+// console.log(keepFirst("   hello"));   
+// console.log(keepFirst("  JavaScript")); 
+// console.log(keepFirst("")); 
