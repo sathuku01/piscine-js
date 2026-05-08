@@ -18,7 +18,7 @@ function lastIndexOf(arr, str) {
     return -1;
 }
 
-includes = (arr, str) => indexOf(arr, str) !== -1 ? true : false
+const includes = (arr, str) => indexOf(arr, str) !== -1 ? true : false
      
 
 // const fruits = ['apple', 'orange', 'banana', 'apple'];
