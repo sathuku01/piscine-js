@@ -1,4 +1,4 @@
-function indexof(arr , str) {
+function indexOf(arr , str) {
     for (let i = 0; i < arr.length; i ++ ) {
         if (arr[i] === str) {
             return i;
@@ -9,7 +9,7 @@ function indexof(arr , str) {
 }
 
 
-function lastIndexof(arr, str) {
+function lastIndexOf(arr, str) {
     for (let i = arr.length -1; i >= 0; i--) {
         if (arr[i] === str) {
             return i;
@@ -18,7 +18,7 @@ function lastIndexof(arr, str) {
     return -1;
 }
 
-include = (arr, str) => indexof(arr, str) !== -1 ? true : false
+includes = (arr, str) => indexOf(arr, str) !== -1 ? true : false
      
 
 // const fruits = ['apple', 'orange', 'banana', 'apple'];
