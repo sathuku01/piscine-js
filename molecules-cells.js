@@ -9,7 +9,7 @@ const rnaToDnaMap = new Map(
     Array.from(dnaToRnaMap.entries()).map(([dna, rna]) => [rna, dna])
 );
 
-function DNAtoRNA(dnaStrand) {
+function RNA(dnaStrand) {
     return dnaStrand
         .toUpperCase()
         .split('')
@@ -17,7 +17,7 @@ function DNAtoRNA(dnaStrand) {
         .join('');
 }
 
-function RNAtoDNA(rnaStrand) {
+function DNA(rnaStrand) {
     return rnaStrand
         .toUpperCase()
         .split('')
