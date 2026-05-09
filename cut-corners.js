@@ -1,21 +1,51 @@
-function round(n) {
-  let sign = 1;
-  if (n < 0) {
-    sign = -1;
-    n = -n;
-  }
+function findNearest(x) {
+    let num = 0;
+    if (x < 1 && x >= 0) return 0
+    if (x < 0 && x >= -1) return 0
+    for (let i = x; i > 1; i = i / 2) {
+        num += 1;
+    }
+    return num - 1
+}
 
-  let interger = 0;
-  while (n > 1) {
-    n--;
-    interger++;
-  }
+function trunc(x) {
+    let i = 2 ** findNearest(x);
+    if (x >= 0) {
+        for (; i < x;) {
+            i++
+        }
+        if (i === x) return i
+        return i - 1
+    }
+    if (x < 0) {
+        i = 0
+        for (; i > x;) {
+            i--
+        }
+        if (x > -1) return -0
+        if (i === x) return i
+        return i + 1
+    }
+}
 
-  if (n >= 0.5) {
-    interger++;
-  }
-
-  return interger * sign;
+function floor(x) {
+    let i = 0;
+    if (x >= 0) {
+        for (; i < x;) {
+            i++
+        }
+        if (i === x) return i
+        return i - 1
+    }
+    if (x < 0) {
+        i = 0
+        for (; i > x;) {
+            i--
+        }
+        if (x === -0) return -0
+        if (i === x) return i
+        return i
+    }
 }
 
 function ceil(x) {
@@ -37,46 +67,25 @@ function ceil(x) {
         return i + 1
     }
 }
-function floor(n) {
-  let sign = 1;
 
-  if (n < 0) {
-    sign = -1;
-    n = -n;
-  }
-
-  let interger = 0;
-
-  while (n >= 1) {
-    n--;
-    interger++;
-  }
-
-  if (sign > 0) {
-    return interger;
-  } else {
-    if (n > 0) {
-      return -(interger + 1);
-    } else {
-      return -interger;
+function round(x) {
+    let i = 0;
+    if (x >= 0) {
+        for (; i < x;) {
+            i++
+        }
+        if (i-x > 0.5) return i - 1
+        if (i-x <= 0.5) return i
     }
-  }
-}
-
-function trunc(n) {
-  let sign = 1;
-
-  if (n < 0) {
-    sign = -1;
-    n = -n;
-  }
-
-  let interger = 0;
-
-  while (n >= 1) {
-    n--;
-    interger++;
-  }
-
-  return interger * sign
+    if (x < 0) {
+        i = 0
+        for (; i > x;) {
+            i--
+        }
+        if (i-x > -0.5) return i
+        if (i-x <= 0.5) {
+            if (i + 1 === 0) return -0
+            return i + 1
+        }
+    }
 }
