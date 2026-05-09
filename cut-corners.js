@@ -20,26 +20,22 @@ function round(n) {
 
 function ceil(n) {
   let interger = 0;
-  let sign = 1;
 
-  if (n < 0) {
-    sign = -1;
-    n = -n;
+  if (n >= 0) {
+    while (n >= 1) {
+      n--;
+      interger++;
+    }
+
+    return interger + (n > 0 ? 1 : 0);
   }
 
-  let safety = 0;
-
-  while (n > safety) {
-    safety = interger + 1;
-    if (n <= interger) break;
-    interger++;
+  while (n < 0) {
+    n++;
+    interger--;
   }
 
-  if (sign > 0) {
-    return interger + (n > interger ? 1 : 0);
-  }
-
-  return -interger;
+  return interger;
 }
 
 function floor(n) {
