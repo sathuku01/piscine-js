@@ -45,32 +45,6 @@ function ceil(n) {
   return interger;
 }
 
-function floor(n) {
-  let sign = 1;
-
-  if (n < 0) {
-    sign = -1;
-    n = -n;
-  }
-
-  let interger = 0;
-
-  while (n >= 1) {
-    n--;
-    interger++;
-  }
-
-  if (sign > 0) {
-    return interger;
-  } else {
-    if (n > 0) {
-      return -(interger + 1);
-    } else {
-      return -interger;
-    }
-  }
-}
-
 function trunc(n) {
   let sign = 1;
 
