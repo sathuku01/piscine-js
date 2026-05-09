@@ -1,10 +1,19 @@
 function reverse(item) {
-    let result = "";
+    let result = Array.isArray(item) ? [] : "";
 
-    for (let i = 0; i < item.length; i++ ) {
-        result = item[i] + result;
+
+    if (Array.isArray(result)) {
+        for (let i =  item.length - 1; i >= 0; i-- ) {
+            result.push(item[i])
+        }
+        return result;
+    } else {
+        for (let i = 0; i < item.length; i++ ) {
+            result = item[i] + result;
+        }
+        return result;
     }
-    return result;
 }
 
-// console.log(reverse(["hellow", "there\n", "baby ", "girl"]));
+console.log(reverse(123));
+console.log(reverse(["hellow", "there", "baby ", "girl"]));
