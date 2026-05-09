@@ -27,22 +27,19 @@ function ceil(n) {
     n = -n;
   }
 
-  let temp = n;
+  let safety = 0;
 
-  while (temp >= 1) {
-    temp--;
+  while (n > safety) {
+    safety = interger + 1;
+    if (n <= interger) break;
     interger++;
   }
 
   if (sign > 0) {
-    if (temp > 0) {
-      return interger + 1;
-    } else {
-      return interger;
-    }
-  } else {
-    return -interger;
+    return interger + (n > interger ? 1 : 0);
   }
+
+  return -interger;
 }
 
 function floor(n) {
