@@ -19,6 +19,7 @@ function round(n) {
 }
 
 function ceil(n) {
+  let interger = 0;
   let sign = 1;
 
   if (n < 0) {
@@ -26,21 +27,21 @@ function ceil(n) {
     n = -n;
   }
 
-  let interger = 0;
+  let temp = n;
 
-  while (n >= 1) {
-    n--;
+  while (temp >= 1) {
+    temp--;
     interger++;
   }
 
   if (sign > 0) {
-    return interger;
-  } else {
-    if (n > 0) {
-      return -(interger + 1);
+    if (temp > 0) {
+      return interger + 1;
     } else {
-      return -interger;
+      return interger;
     }
+  } else {
+    return -interger;
   }
 }
 
