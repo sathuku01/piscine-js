@@ -27,7 +27,10 @@ function ceil(n) {
       temp++;
       interger--;
     }
-    return interger;
+    if (temp === 0) {
+      return interger;
+    }
+    return interger + 1;
   }
 
   while (temp >= 1) {
