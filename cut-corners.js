@@ -19,20 +19,10 @@ function round(n) {
 }
 
 function ceil(n) {
-  let interger = 0;
+  let interger = n | 0;
 
-  if (n >= 0) {
-    while (n >= 1) {
-      n--;
-      interger++;
-    }
-
-    return interger + (n > 0 ? 1 : 0);
-  }
-
-  while (n < 0) {
-    n++;
-    interger--;
+  if (n > 0 && n !== interger) {
+    return interger + 1;
   }
 
   return interger;
