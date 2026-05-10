@@ -4,9 +4,11 @@ function triangle(str, num){
         for (let j = 0; j < i; j++) {
             x += str;
         }
-        x += "\n";
+        if (i !== num) {
+            x += "\n";
+        }
     }
     return x;
 }
 
-console.log(triangle("*", 5));
+// console.log(triangle("*", 5));
