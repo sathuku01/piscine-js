@@ -1,12 +1,12 @@
 function triangle(str, num){
     let x = "";
-    for (let i = 0; i <= num; i++) {
+    for (let i = 1; i <= num; i++) {
         for (let j = 0; j < i; j++) {
             x += str;
         }
-        x += "\n"
+        x += "\n";
     }
     return x;
 }
 
-// console.log(triangle("*", 5));
+console.log(triangle("*", 5));
