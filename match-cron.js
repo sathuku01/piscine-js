@@ -28,9 +28,7 @@ function matchCron(cronString, date) {
     // If it's a wildcard, it matches anything automatically. Skip to next field.
     if (cronField === '*') {
       continue;
-    }console.log(matchCron("9 * * * *", new Date("2020-05-30 18:09:00"))); // true
-console.log(matchCron("9 * * * *", new Date("2020-05-30 19:09:00"))); // true
-console.log(matchCron("9 * * * *", new Date("2020-05-30 19:21:00"))); // false
+    }
 
     // If the specific number doesn't match the date value, the whole pattern fails.
     if (Number(cronField) !== dateValue) {
