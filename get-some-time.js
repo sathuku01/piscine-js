@@ -14,13 +14,8 @@ function firstDayWeek(week, year) {
     let mondayWeek1 = new Date(jan1);
 
     // If Monday is in the previous year, return Jan 1st for week 1
-    if (day > 1) {
-        mondayWeek1.setDate(jan1.getDate() - (day - 1));
+    mondayWeek1.setDate(jan1.getDate() - (day - 1));
 
-        if (mondayWeek1.getFullYear() < year) {
-            mondayWeek1 = new Date(year, 0, 1);
-        }
-    }
 
     // Calculate Monday of the requested week
     const targetDate = new Date(mondayWeek1);
@@ -33,3 +28,5 @@ function firstDayWeek(week, year) {
 
     return `${dd}-${mm}-${yyyy}`;
 }
+
+console.log(firstDayWeek(52, 1000))
