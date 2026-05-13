@@ -10,7 +10,7 @@ function isWeekend(date) {
 }
 
 function isLeapYear(date) {
-    return (date.getMonth() % 4 === 0 && date.getMonth() % 100 !== 0) || (date.getMonth() % 400 === 0);
+    return (date.getYear() % 4 === 0 && date.getYear() % 100 !== 0) || (date.getYear() % 400 === 0);
 }
 
 function isLastDayOfMonth(date) {
@@ -22,3 +22,4 @@ function isLastDayOfMonth(date) {
   return date.getDate() === lastDay;
 }
 
+console.log(isLeapYear(new Date('1804-02-01')))
