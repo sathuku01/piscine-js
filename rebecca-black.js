@@ -10,14 +10,15 @@ function isWeekend(date) {
 }
 
 function isLeapYear(date) {
-    if (date.getMonth() % 4 !== 0) {
-        return false
-    } else if (date.getMonth() % 4 === 0 && date.getMonth() % 100 === 0) {
-        return true
-    } else if (date.getMonth() % 100 === 0 && date.getMonth() % 400 === 0){
-        return true
-    } else {
-        return false
-    }
+    return (date.getMonth() % 4 === 0 && date.getMonth() % 100 !== 0) || (date.getMonth() % 400 === 0);
 }
-console.log(isWeekend(new Date("2026-05-03"))); 
+
+function isLastDayOfMonth(date) {
+  const year = date.getFullYear();
+  const month = date.getMonth();
+  
+  const lastDay = new Date(year, month + 1, 0).getDate();
+  
+  return date.getDate() === lastDay;
+}
+
