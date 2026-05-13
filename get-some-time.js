@@ -1,39 +1,46 @@
 function firstDayWeek(week, year) {
-    year = parseInt(year);
+    const targetYear = parseInt(year, 10);
 
-    // January 1st of the given year
-    const jan1 = new Date(year, 0, 1);
+    // Create Jan 1st using setFullYear to prevent 2-digit mapping bugs (0001/0091)
+    const jan1 = new Date();
+    jan1.setFullYear(targetYear, 0, 1);
+    jan1.setHours(0, 0, 0, 0);
 
-    // Day of the week (0 = Sunday, 1 = Monday, ..., 6 = Saturday)
-    let day = jan1.getDay();
+    // Determine Day of Week (1 = Mon, ..., 7 = Sun)
+    let dayOfWeek = jan1.getDay();
+    if (dayOfWeek === 0) dayOfWeek = 7;
 
-    // Convert Sunday (0) to 7 for easier Monday calculations
-    if (day === 0) day = 7;
-
-    // Find the Monday of week 1
-    let mondayWeek1 = new Date(jan1);
-
-    // If Monday is in the previous year, return Jan 1st for week 1
-    if (day > 1) {
-        mondayWeek1.setDate(jan1.getDate() - (day - 1));
-
+    // Find the exact true calendar Monday of Week 1
+    const trueMondayWeek1 = new Date(jan1);
+    if (dayOfWeek > 1) {
+        trueMondayWeek1.setDate(jan1.getDate() - (dayOfWeek - 1));
     }
 
-    // Calculate Monday of the requested week
-    const targetDate = new Date(mondayWeek1);
-    targetDate.setDate(mondayWeek1.getDate() + (week - 1) * 7);
+    // Calculate target week based on standard calendar offset
+    const targetDate = new Date(trueMondayWeek1);
+    targetDate.setDate(trueMondayWeek1.getDate() + (week - 1) * 7);
 
-    // If Week 1 is requested and falls in the previous year, override to Jan 1st
-    if (week === 1 && targetDate.getFullYear() < year) {
-        targetDate.setFullYear(year, 0, 1);
+
+    if (trueMondayWeek1.getFullYear() < targetYear) {
+        // Calculate the maximum number of offset days Jan 1 swallowed from the previous year
+        const swallowedDays = dayOfWeek - 1;
+        const targetDaysOffset = (week - 1) * 7;
+
+        // If the jumping offset hasn't broken past the swallowed days yet, clamp to Jan 1 base
+        if (targetDaysOffset < swallowedDays) {
+            targetDate.setFullYear(targetYear, 0, 1 + targetDaysOffset);
+        } else {
+            // Recalculate cleanly from Jan 1 onwards subtracting the swallowed days
+            targetDate.setFullYear(targetYear, 0, 1 + (targetDaysOffset - swallowedDays));
+        }
     }
 
-    // Format date as dd-mm-yyyy
+    // Format layout securely as dd-mm-yyyy
     const dd = String(targetDate.getDate()).padStart(2, "0");
     const mm = String(targetDate.getMonth() + 1).padStart(2, "0");
-    const yyyy = targetDate.getFullYear();
+    
+    // Maintain 4-digit padded layout for historic years (e.g. "0001")
+    const yyyy = String(targetDate.getFullYear()).padStart(4, "0");
 
     return `${dd}-${mm}-${yyyy}`;
 }
-
-console.log(firstDayWeek(1, 1000))
