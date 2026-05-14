@@ -1,5 +1,5 @@
 function filterShortStateName(value) {
-    return value.filter((val) => val.length < 5)
+    return value.filter((val) => val.length < 7)
 }
 function filterStartVowel(value) {
     return value.filter((val) => Vowels(val.charAt(0)))
