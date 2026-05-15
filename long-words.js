@@ -4,6 +4,6 @@ const longWords = (arr) =>
 const oneLongWord = (arr) => 
     arr.some((a, e) => a.length >= 10)
 
-const nolongWords = (arr) => 
+const noLongWords = (arr) => 
     arr.every((a, e) => a.length >= 7 ? false : true)
 
