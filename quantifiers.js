@@ -7,13 +7,13 @@ const every = (arr, func) => {
     return true
 }
 
-const none = (arr, func) => {
+const some = (arr, func) => {
      for (const elem of arr)
-        if (!func(elem , arr)) return false
-     return true
+        if (func(elem , arr)) return true
+     return false
 }
 
-const some = (arr, func) => {
+const none = (arr, func) => {
     for (const elem of arr)
         if (func(elem, arr)) return false
     return true
