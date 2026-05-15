@@ -15,6 +15,6 @@ const none = (arr, func) => {
 
 const some = (arr, func) => {
     for (const elem of arr)
-        if (func(elem, arr)) return true
-    return false
+        if (func(elem, arr)) return false
+    return true
 }
