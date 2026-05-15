@@ -1,6 +1,6 @@
 const every = (arr, func) => {
     for (const a of arr) {
-        if (!func(a, i, arr)) {
+        if (!func(a, arr)) {
             return false
         }
     }
@@ -9,7 +9,7 @@ const every = (arr, func) => {
 
 const none = (arr, func) => {
      for (const elem of arr)
-        if (!func(elem, i , arr)) return false
+        if (!func(elem , arr)) return false
      return true
 }
 
