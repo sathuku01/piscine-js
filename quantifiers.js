@@ -12,3 +12,9 @@ const none = (arr, func) => {
         if (!func(elem, i , arr)) return false
      return true
 }
+
+const some = (arr, func) => {
+    for (const elem of arr)
+        if (func(elem, i , arr)) return true
+    return false
+}
