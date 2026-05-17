@@ -199,5 +199,3 @@ export const explore = () => {
     updateLocation()
   })
 }
-
-explore()
