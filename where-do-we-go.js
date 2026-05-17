@@ -1,3 +1,5 @@
+"use strict";
+
 const places = [
     {
       name: 'Cordoba, Spain',
