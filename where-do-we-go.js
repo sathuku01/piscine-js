@@ -1,82 +1,115 @@
 "use strict";
 
-import { places } from "./where-do-we-go.data.js";
+function explore() {
+  // Sort places from North to South
+  const orderedPlaces = [...places].sort(compareCoordinates);
 
-export function explore() {
-  const orderedPlaces = places.sort(compareCoordinates);
+  // Create compass direction indicator
+  const direction = createDirection();
 
-  const compass = createCompass();
-  let oldValue = 0;
-  let scrolled = false;
+  // Create location indicator
+  const location = createLocation(orderedPlaces[0]);
 
-  window.addEventListener('scroll', () => {
-    let newValue = window.pageYOffset;
-    scrolled = true;
-    compass.innerHTML = oldValue < newValue ? 'S' : 'N';
-    oldValue = newValue;
-  });
-
-  const locationAnchor = createLocationAnchor(orderedPlaces[0]);
-  document.body.append(locationAnchor);
-
+  // Create fullscreen sections
   createSections(orderedPlaces);
 
-  let observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting === true) {
-        let val = Math.round(window.scrollY / window.innerHeight);
-        updateLocationAnchor(locationAnchor, orderedPlaces[val]);
-      }
-    });
-  }, { threshold: [0.5] });
+  // Track scroll direction
+  let previousScroll = window.scrollY;
 
-  document.querySelectorAll('section').forEach(section => observer.observe(section));
+  window.addEventListener("scroll", () => {
+    const currentScroll = window.scrollY;
+
+    // Update compass direction
+    direction.textContent = currentScroll > previousScroll ? "S" : "N";
+
+    previousScroll = currentScroll;
+
+    // Detect section currently at center of viewport
+    const center = window.scrollY + window.innerHeight / 2;
+
+    const index = Math.floor(center / window.innerHeight);
+
+    const currentPlace = orderedPlaces[index];
+
+    if (currentPlace) {
+      updateLocation(location, currentPlace);
+    }
+  });
 }
 
+// Sort by latitude (North to South)
 function compareCoordinates(a, b) {
-  const aCoords = getCoords(a.coordinates);
-  const bCoords = getCoords(b.coordinates);
-
-  return bCoords.localeCompare(aCoords);
+  return getLatitude(b.coordinates) - getLatitude(a.coordinates);
 }
 
-function getCoords(coordString) {
-  const [deg, min, sec, dir] = coordString.match(/\d+/g).map(Number);
-  const correctedDeg = dir === 'S' ? -deg : deg;
-  return `${correctedDeg}${min}${sec}`;
+// Convert DMS coordinates into decimal latitude
+function getLatitude(coordinates) {
+  const match = coordinates.match(
+    /(\d+)°\s*(\d+)'?\s*(\d+)?"?\s*([NS])/,
+  );
+
+  const degrees = Number(match[1]);
+  const minutes = Number(match[2]);
+  const seconds = Number(match[3]);
+  const direction = match[4];
+
+  let latitude = degrees + minutes / 60 + seconds / 3600;
+
+  if (direction === "S") {
+    latitude *= -1;
+  }
+
+  return latitude;
 }
 
-function createCompass() {
-  const compass = document.createElement('div');
-  compass.className = 'direction';
-  compass.innerHTML = 'N';
-  document.body.append(compass);
-  return compass;
+// Create compass indicator
+function createDirection() {
+  const div = document.createElement("div");
+
+  div.className = "direction";
+  div.textContent = "N";
+
+  document.body.append(div);
+
+  return div;
 }
 
-function createLocationAnchor(place) {
-  const locationAnchor = document.createElement('a');
-  locationAnchor.className = 'location';
-  locationAnchor.innerHTML = `${place.name}\n${place.coordinates}`;
-  locationAnchor.style.color = place.color;
-  locationAnchor.href = `https://www.google.com/maps/place/${place.coordinates}`;
-  locationAnchor.target = '_blank';
-  return locationAnchor;
+// Create location indicator
+function createLocation(place) {
+  const anchor = document.createElement("a");
+
+  anchor.className = "location";
+
+  updateLocation(anchor, place);
+
+  anchor.target = "_blank";
+
+  document.body.append(anchor);
+
+  return anchor;
 }
 
-function updateLocationAnchor(anchor, place) {
+// Update location information
+function updateLocation(anchor, place) {
   anchor.innerHTML = `${place.name}\n${place.coordinates}`;
+
   anchor.style.color = place.color;
-  anchor.href = `https://www.google.com/maps/place/${place.coordinates}`;
-  console.log('TEST', anchor.href.replaceAll('%C2%B0', '°').replaceAll('%22', '"').replaceAll('%20', ' '));
+
+  anchor.href = `https://www.google.com/maps?q=${place.coordinates}`;
 }
 
+// Create fullscreen sections
 function createSections(places) {
-  places.forEach((place, index) => {
-    const newSection = document.createElement('section');
-    newSection.id = index.toString();
-    const imageLoc = place.name.toLowerCase().split(',')[0].split(' ').join('-');
-    newSection.style.background = `URL('./where-do-we-go_images/${imageLoc}.jpg')`;
-    document.body.append(newSection);
+  places.forEach(place => {
+    const section = document.createElement("section");
+
+    const imageName = place.name
+      .toLowerCase()
+      .split(",")[0]
+      .replaceAll(" ", "-");
+
+    section.style.background = `url("./where-do-we-go_images/${imageName}.jpg")`;
+
+    document.body.append(section);
   });
 }
