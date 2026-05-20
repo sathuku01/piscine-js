@@ -17,7 +17,7 @@ const pick = (obj, keys) => {
 }
 
 const omit = (obj, keys) => {
-    let result = {}
+    const result = {}
 
     for (let key in obj) {
         if (typeof keys === "string") {
