@@ -21,7 +21,7 @@ const omit = (obj, keys) => {
 
     for (let key in obj) {
         if (typeof keys === "string") {
-            if (!keys.match(key)) {
+            if (keys !== key) {
                 result[key] = obj[key]
             }
         } else {
