@@ -1,34 +1,34 @@
-function pick(obj, keys) {
-    const picked = {};
-    for (let key in obj) {
+const pick = (obj, keys) => {
+    const result = {};
+    for (let key of Object.keys(obj)) {
         let regexp = new RegExp(`^${key}$`);
         if (typeof keys === "string") {
             if (keys.match(regexp)) {
-                picked[key] = obj[key];
+                result[keys] = obj[key];
             }
         } else {
             if (keys.includes(key)) {
-                picked[key] = obj[key];
+                result[key] = obj[key];
             }
         }
     }
-    return picked;
+    return result;
+
 }
 
-function omit(obj, keys) {
-    const omitted = {};
-    for (let key in obj) {
-        if (obj.hasOwnProperty(key) === false) continue;
-        let regexp = new RegExp(`^${key}$`);
+const omit = (obj, keys) => {
+    const result = {}
+
+    for (let key of Object.keys(obj)) {
         if (typeof keys === "string") {
-            if (!keys.match(regexp)) {
-                omitted[key] = obj[key];
+            if (keys !== key) {
+                result[key] = obj[key]
             }
         } else {
             if (!keys.includes(key)) {
-                omitted[key] = obj[key];
+                result[key] = obj[key]
             }
-        }
+        } 
     }
-    return omitted;
+    return result
 }
