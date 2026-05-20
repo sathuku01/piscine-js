@@ -1,42 +1,34 @@
-const pick = (obj, keys) => {
-    const result = {};
-    for (let key of Object.keys(obj)) {
+function pick(obj, keys) {
+    const picked = {};
+    for (let key in obj) {
         let regexp = new RegExp(`^${key}$`);
         if (typeof keys === "string") {
             if (keys.match(regexp)) {
-                result[keys] = obj[key];
+                picked[key] = obj[key];
             }
         } else {
             if (keys.includes(key)) {
-                result[key] = obj[key];
+                picked[key] = obj[key];
             }
         }
     }
-    return result;
-
+    return picked;
 }
 
-const omit = (obj, keys) => {
-    const result = {}
-
-    for (let key of Object.keys(obj)) {
+function omit(obj, keys) {
+    const omitted = {};
+    for (let key in obj) {
+        if (obj.hasOwnProperty(key) === false) continue;
+        let regexp = new RegExp(`^${key}$`);
         if (typeof keys === "string") {
-            if (keys !== key) {
-                result[key] = obj[key]
+            if (!keys.match(regexp)) {
+                omitted[key] = obj[key];
             }
         } else {
             if (!keys.includes(key)) {
-                result[key] = obj[key]
+                omitted[key] = obj[key];
             }
-        } 
+        }
     }
-    return result
+    return omitted;
 }
-
-//  const  agent = {
-//     firstName: 'James',
-//     lastName: 'Bond',
-//     age: 25,
-//     email: 'jamesbond@hotmail.com',
-//   }
-// console.log(pick(agent, ['firstName', 'lastName']))
