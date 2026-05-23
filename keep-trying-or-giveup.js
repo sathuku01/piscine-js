@@ -1,24 +1,37 @@
 function retry(count, callback) {
-    let i = 0
-    return async function again(...args) {
-        return await callback(...args).catch(err => {
-            if (i >= count) throw err
-            i++
-            return again(...args)
-        })
+    return async function (...args) {
+        let attempts = 0
+
+        while (true) {
+            try {
+                return await callback(...args)
+            } catch (err) {
+                if (attempts >= count) {
+                    throw err
+                }
+
+                attempts++
+            }
+        }
     }
 }
 
 function timeout(delay, callback) {
-    return async (...args) => {
-        const timer = new Promise((resolve) => {
-            setTimeout(() => {
-                resolve(new Error('timeout'))
+    return (...args) => {
+        return new Promise((resolve, reject) => {
+            const id = setTimeout(() => {
+                reject(new Error('timeout'))
             }, delay)
-        })
-        return Promise.race([callback(...args), timer]).then(value => {
-            if (Object.entries(value).length) return value
-            throw value
+
+            Promise.resolve(callback(...args))
+                .then(value => {
+                    clearTimeout(id)
+                    resolve(value)
+                })
+                .catch(err => {
+                    clearTimeout(id)
+                    reject(err)
+                })
         })
     }
 }
